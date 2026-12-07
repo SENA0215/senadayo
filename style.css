@@ -1,109 +1,114 @@
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: #101827;
+  color: #ffffff;
   font-family: Arial, "Noto Sans JP", sans-serif;
-  background: #f1f5fb;
-  color: #202b3d;
 }
 
 header {
-  height: 118px;
-  background: white;
-  display: flex;
-  align-items: center;
-  padding: 0 35px;
-  box-shadow: 0 2px 12px #00000008;
+  background: #172338;
+  padding: 20px;
+  border-bottom: 1px solid #34445c;
 }
 
 .logo {
-  font-size: 30px;
+  font-size: 21px;
   font-weight: bold;
 }
 
 main {
-  min-height: calc(100vh - 118px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 35px 20px;
+  max-width: 900px;
+  margin: 45px auto;
+  padding: 20px;
 }
 
 .main-card {
-  width: 100%;
-  max-width: 1020px;
-  background: white;
-  border-radius: 28px;
-  padding: 75px 30px;
-  text-align: center;
-  box-shadow: 0 15px 45px #24334d08;
-}
-
-.big-icon {
-  font-size: 65px;
-  margin-bottom: 15px;
+  background: #1c2a40;
+  border: 1px solid #354967;
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 15px 40px #0005;
 }
 
 h1 {
-  color: #2879d5;
-  font-size: 48px;
-  margin-bottom: 35px;
+  font-size: 27px;
 }
 
 p {
-  color: #727c8e;
-  font-size: 21px;
-  line-height: 1.8;
-  margin: 25px 0;
+  color: #bdc9da;
+  line-height: 1.7;
+}
+
+label {
+  display: block;
+  margin: 25px 0 10px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #50617b;
+  border-radius: 9px;
+  background: #101827;
+  color: white;
+  font-size: 16px;
 }
 
 button {
-  border: none;
-  border-radius: 15px;
-  background: #2879d5;
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 9px;
+  background: #e52d35;
   color: white;
-  padding: 24px 60px;
-  font-size: 23px;
+  font-size: 17px;
+  font-weight: bold;
   cursor: pointer;
-  margin-top: 10px;
 }
 
 button:hover {
-  background: #1765bd;
+  background: #ff4149;
 }
 
 #status {
-  margin-top: 20px;
-  color: #727c8e;
+  margin: 15px 0;
+  color: #a8d7ff;
 }
 
-footer {
-  margin-top: 55px;
-  color: #929baa;
-  font-size: 17px;
+#playerArea {
+  margin-top: 25px;
 }
 
-@media(max-width:600px) {
-  h1 {
-    font-size: 30px;
-  }
+#youtubePlayer {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  border-radius: 12px;
+}
 
-  p {
-    font-size: 17px;
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 15px auto;
+    padding: 12px;
   }
 
   .main-card {
-    padding: 45px 20px;
+    padding: 20px;
   }
 
-  .logo {
-    font-size: 22px;
-  }
-
-  button {
-    padding: 20px 35px;
+  h1 {
+    font-size: 23px;
   }
 }
