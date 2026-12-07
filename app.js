@@ -1,43 +1,62 @@
 
-const siteUrlInput = document.getElementById("siteUrl");
-const openButton = document.getElementById("openButton");
+const videoInput = document.getElementById("videoUrl");
+const playButton = document.getElementById("playButton");
 const statusBox = document.getElementById("status");
+const playerArea = document.getElementById("playerArea");
+const player = document.getElementById("youtubePlayer");
 
-openButton.addEventListener("click", () => {
-  const value = siteUrlInput.value.trim();
+function getVideoId(value) {
+  value = value.trim();
 
-  if (!value) {
-    statusBox.textContent = "URLを入力してください。";
-    return;
+  // 動画IDを直接入力した場合
+  if (/^[a-zA-Z0-9_-]{11}$/.test(value)) {
+    return value;
   }
-
-  let target;
 
   try {
-    target = new URL(value);
+    const url = new URL(value);
+
+    if (
+      url.hostname === "www.youtube.com" ||
+      url.hostname === "youtube.com" ||
+      url.hostname === "m.youtube.com"
+    ) {
+      if (url.pathname === "/watch") {
+        return url.searchParams.get("v");
+      }
+
+      if (url.pathname.startsWith("/embed/")) {
+        return url.pathname.split("/")[2];
+      }
+    }
+
+    if (url.hostname === "youtu.be") {
+      return url.pathname.slice(1);
+    }
   } catch {
-    statusBox.textContent = "正しいURLを入力してください。";
+    return null;
+  }
+
+  return null;
+}
+
+playButton.addEventListener("click", () => {
+  const videoId = getVideoId(videoInput.value);
+
+  if (!videoId || !/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+    statusBox.textContent = "正しいYouTube動画URLを入力してください。";
+    playerArea.hidden = true;
+    player.src = "about:blank";
     return;
   }
 
-  if (target.protocol !== "https:") {
-    statusBox.textContent = "HTTPSのURLを入力してください。";
-    return;
-  }
+  statusBox.textContent = "動画を読み込んでいます...";
 
-  const allowedHosts = [
-    "youtube.com",
-    "www.youtube.com",
-    "m.youtube.com",
-    "youtu.be"
-  ];
+  player.src =
+    "https://www.youtube-nocookie.com/embed/" +
+    encodeURIComponent(videoId);
 
-  if (!allowedHosts.includes(target.hostname.toLowerCase())) {
-    statusBox.textContent = "現在はYouTubeのURLだけ開けます。";
-    return;
-  }
+  playerArea.hidden = false;
 
-  statusBox.textContent = "YouTubeを開いています...";
-
-  window.open(target.href, "_blank", "noopener,noreferrer");
+  statusBox.textContent = "動画プレーヤーを表示しました。";
 });
