@@ -1,31 +1,48 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="自分が管理する日本語Webサイト用ゲートウェイ">
-  <title>日本語ウェブゲートウェイ</title>
-  <link rel="stylesheet" href="./style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>日本語 WEB PROXY</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main class="wrap">
-    <header><div class="logo">JP</div><div><p>PERSONAL WEB GATEWAY</p><h1>日本語ウェブゲートウェイ</h1></div></header>
-    <section class="panel">
-      <h2>自分のWebサイトを開く</h2>
-      <p>接続先はサーバー側で設定された、あなたが管理する1つのサイトに限定されます。</p>
-      <form id="form">
-        <label for="path">サイト内のページ・パス</label>
-        <div class="line"><span>/</span><input id="path" placeholder="例：about/ または news" autocomplete="off"><button>開く</button></div>
-      </form>
-      <div id="status" role="status">サーバーURLを app.js に設定してください。</div>
-    </section>
-    <section class="result">
-      <div class="result-head"><b>サイト表示</b><a id="newtab" href="#" target="_blank" rel="noopener" aria-disabled="true">別タブで開く ↗</a></div>
-      <iframe id="frame" title="接続先Webサイト" hidden></iframe>
-      <div class="empty" id="empty"><span>◎</span><b>まだページを開いていません</b><small>サーバーの設定後、サイト内のパスを入力してください。</small></div>
-    </section>
-    <footer>自分が所有・管理するサイト専用です。ログイン情報・個人情報・決済情報は入力しないでください。</footer>
-  </main>
-  <script src="./app.js"></script>
+
+<header>
+  <div class="logo">🌐 日本語 WEB PROXY</div>
+</header>
+
+<main>
+  <section class="main-card">
+
+    <div class="big-icon">🌐</div>
+
+    <h1>日本語 WEB PROXY</h1>
+
+    <p>
+      自分が管理するWebサイトに接続するための
+      ゲートウェイです。
+    </p>
+
+    <p>
+      設定済みの接続先サイトを表示できます。
+    </p>
+
+    <button id="openButton">
+      サイトを開く
+    </button>
+
+    <div id="status"></div>
+
+  </section>
+
+  <footer>
+    安全なWebアクセス環境
+  </footer>
+</main>
+
+<script src="/app.js"></script>
 </body>
 </html>
