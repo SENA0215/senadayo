@@ -38,6 +38,81 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get("/", (_req, res) => {
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+
+  res.send(`<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本語 WEB PROXY</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f3f6fc;
+  color: #202b40;
+}
+header {
+  background: #fff;
+  padding: 20px;
+  font-size: 21px;
+  font-weight: bold;
+  box-shadow: 0 2px 12px #0001;
+}
+main {
+  max-width: 650px;
+  margin: 90px auto;
+  padding: 20px;
+}
+.panel {
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 8px 35px #0000000c;
+  text-align: center;
+}
+h1 { color: #2878db; }
+p { color: #667085; line-height: 1.8; }
+button {
+  background: #2878db;
+  color: white;
+  border: 0;
+  padding: 15px 35px;
+  border-radius: 9px;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #185bb0; }
+footer {
+  text-align: center;
+  color: #929aaa;
+  margin-top: 35px;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header>🌐 日本語 WEB PROXY</header>
+<main>
+<div class="panel">
+<h1>日本語 WEB PROXY</h1>
+<p>自分が管理するWebサイトに接続するためのゲートウェイです。</p>
+<p>設定済みの接続先サイトを表示できます。</p>
+<button onclick="location.href='/view'">
+サイトを開く
+</button>
+</div>
+<footer>
+安全なWebアクセス環境
+</footer>
+</main>
+</body>
+</html>`);
+});
+
 app.get("/health", (_req, res) => res.json({ ok: true, message: "サーバー稼働中" }));
 
 app.all("/view", async (req, res) => {
