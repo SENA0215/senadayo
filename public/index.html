@@ -1,46 +1,37 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <title>日本語 WEB PROXY</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-
 <header>
   <div class="logo">🌐 日本語 WEB PROXY</div>
 </header>
 
 <main>
   <section class="main-card">
-
     <div class="big-icon">🌐</div>
-
     <h1>日本語 WEB PROXY</h1>
+    <p>自分が管理するWebサイトに接続するためのゲートウェイです。</p>
 
-    <p>
-      自分が管理するWebサイトに接続するための
-      ゲートウェイです。
-    </p>
+    <label for="siteUrl">接続先サイトのURL</label>
+    <input
+      id="siteUrl"
+      type="url"
+      placeholder="https://example.com"
+      autocomplete="url"
+    >
 
-    <p>
-      設定済みの接続先サイトを表示できます。
-    </p>
-
-    <button id="openButton">
-      サイトを開く
-    </button>
-
-    <div id="status"></div>
-
+    <button id="openButton" type="button">サイトを開く</button>
+    <div id="status" role="status"></div>
   </section>
 
-  <footer>
-    安全なWebアクセス環境
-  </footer>
+  <footer>安全なWebアクセス環境</footer>
 </main>
 
 <script src="/app.js"></script>
