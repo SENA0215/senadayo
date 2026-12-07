@@ -112,7 +112,6 @@ footer {
 </body>
 </html>`);
 });
-
 app.get("/health", (_req, res) => res.json({ ok: true, message: "サーバー稼働中" }));
 
 app.all("/view", async (req, res) => {
