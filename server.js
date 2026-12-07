@@ -61,6 +61,21 @@ function getUpstream() {
 }
 
 // 動作確認
+app.get("/", (_req, res) => {
+  res.send(`
+    <!DOCTYPE html>
+    <html lang="ja">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <title>日本語 WEB PROXY</title>
+    <body style="font-family:sans-serif;text-align:center;padding:60px">
+      <h1>🌐 日本語 WEB PROXY</h1>
+      <p>ゲートウェイサーバーは正常に動作しています。</p>
+      <a href="/health">サーバー状態を確認</a>
+    </body>
+    </html>
+  `);
+});
 app.get("/health", (req, res) => {
   res.json({
     ok: true,
